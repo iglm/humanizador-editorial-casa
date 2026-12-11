@@ -1,0 +1,23 @@
+name: Pruebas
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  detector:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Ejecutar pruebas del detector
+        run: python -m unittest discover -s tests -v
+      - name: Comprobar la CLI con un texto limpio
+        run: |
+          printf 'El cafetal respondió bien después de la lluvia porque el suelo conservó humedad durante varios días y las raíces nuevas encontraron nutrientes disponibles en la capa superficial del lote.\n' > /tmp/limpio.txt
+          python scripts/detectar_patrones.py /tmp/limpio.txt

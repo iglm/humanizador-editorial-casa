@@ -1,0 +1,122 @@
+<p align="center">
+  <img src="assets/hero.svg" alt="Humanizador Editorial Casa: escribir como persona, verificar como editor" width="100%">
+</p>
+
+<p align="center">
+  <img alt="Licencia MIT" src="https://img.shields.io/badge/licencia-MIT-1d5c3a">
+  <img alt="Python 3.10 o superior, solo biblioteca estándar" src="https://img.shields.io/badge/python-3.10%2B%20stdlib-3776ab">
+  <img alt="Español editorial y agronómico" src="https://img.shields.io/badge/espa%C3%B1ol-editorial%20y%20agron%C3%B3mico-7a4b16">
+  <img alt="Citas APA 7" src="https://img.shields.io/badge/citas-APA%207-14532d">
+  <a href="https://github.com/iglm/humanizador-editorial-casa/actions/workflows/tests.yml"><img alt="Pruebas" src="https://github.com/iglm/humanizador-editorial-casa/actions/workflows/tests.yml/badge.svg"></a>
+</p>
+
+# Humanizador Editorial Casa
+
+**Método propio de la casa editorial de Lucas Mateo Tabares Franco** para
+escribir en español como escribe una persona experta: natural, completo,
+con la evidencia etiquetada, las dosis exactas y cero invento. Sirve para
+libros, artículos, fichas de campo, guiones y cualquier texto agronómico o
+editorial que deba entenderse a la primera y poder verificarse después.
+
+Humanizar, en esta casa, no es disfrazar un texto ni burlar detectores. Es
+lo contrario: quitar el relleno de plantilla, explicar las conexiones que
+el telegrama esconde y dejar cada afirmación respaldada o marcada
+**[por verificar]**, para que el lector decida con información y no con
+adjetivos.
+
+## Las reglas de la casa
+
+| Regla | Qué significa en la práctica |
+|---|---|
+| Natural, largo cuando requiera | La extensión sigue al tema: completo donde hay sustancia o decisión, corto solo donde el asunto es corto de verdad. |
+| Nunca telegráfico | Nada de fragmentos que obliguen a preguntar «¿qué es eso?»; la explicación completa es el producto. |
+| Cero invento | Solo se cita lo abierto y leído; lo no comprobado va marcado [por verificar]. |
+| Evidencia etiquetada | Experiencia del autor, literatura citada, práctica común o pendiente: cada afirmación dice su fuerza. |
+| Dosis exactas | Cantidad, unidad, dilución o área, momento, frecuencia y compatibilidades. Sin dosis no hay recomendación. |
+| Fichas de campo | Cuándo sí, cuándo no, cómo se prepara, qué esperar y qué precauciones guardar. |
+| APA 7 | Referencias reales, títulos contrastados, DOI que resuelven, retractaciones declaradas. |
+| Sin marcas si el encargo lo pide | Principio activo y tipo de producto; la marca solo cuando el encargo es sobre ella. |
+| Productor ≠ verificador | Quien produce no se aprueba; otra persona o agente verifica contra la fuente y deja dictamen. |
+
+## Qué trae este repositorio
+
+- **[SKILL.md](SKILL.md)** — la habilidad completa, lista para usar con un
+  agente o como guía de redacción humana: principios, voz, fichas de
+  campo, citas APA 7 y flujo de trabajo.
+- **[referencias/patrones-robot.md](referencias/patrones-robot.md)** — el
+  catálogo de patrones que esta casa evita, cada uno con su arreglo.
+- **[referencias/checklist.md](referencias/checklist.md)** — la lista de
+  verificación previa a publicar, con los puntos que detienen la salida.
+- **[ejemplos/antes-despues.md](ejemplos/antes-despues.md)** — el mismo
+  contenido en plantilla y en voz de la casa, con el porqué de cada cambio.
+- **[scripts/detectar_patrones.py](scripts/detectar_patrones.py)** — un
+  detector en Python de solo biblioteca estándar que señala frases
+  telegráficas, muletillas, listas amontonadas, ritmo uniforme y excesos
+  de formato, con línea y arreglo sugerido. No envía el texto a ningún
+  servicio y corre sin conexión.
+- **[tests/](tests/)** — las pruebas del detector, ejecutables con
+  `python -m unittest discover -s tests -v` sin instalar nada.
+
+## Cómo se usa
+
+```mermaid
+flowchart TD
+    A[Encargo: quién lee y para decidir qué] --> B[Reunir evidencia abierta y datos del lote]
+    B --> C[Lo que falte queda marcado por verificar]
+    C --> D[Borrador en voz natural y completa]
+    D --> E[Detector de patrones: señalar, no sentenciar]
+    E --> F{¿Hallazgos reales?}
+    F -- Sí --> G[Reescribir esos pasajes]
+    G --> E
+    F -- No --> H[Verificación independiente]
+    H --> I[Publicar con dictamen en verde]
+```
+
+El detector se usa así, sobre un archivo o desde la entrada estándar:
+
+```bash
+python scripts/detectar_patrones.py borrador.md
+cat borrador.md | python scripts/detectar_patrones.py - --json
+python scripts/detectar_patrones.py borrador.md --umbral 40   # código 1 si supera el umbral, útil en CI
+```
+
+Su puntaje no dice si un texto «es de IA»: dice dónde suena a plantilla,
+para que una persona editora lo reescriba con criterio.
+
+## Verificación: quien produce no se aprueba
+
+```mermaid
+flowchart LR
+    P[Productor: redacta el borrador] --> D[Detector de patrones]
+    D --> V[Verificador distinto: cifras, dosis y citas contra la fuente]
+    V --> Q{¿Dictamen en verde?}
+    Q -- No, con observaciones --> R[Corregir solo el delta señalado]
+    R --> V
+    Q -- Sí --> S[Pieza lista para publicar]
+    P -. nunca se aprueba a sí mismo .-> V
+```
+
+## Publicación
+
+```mermaid
+flowchart TD
+    A[Dictamen del verificador en verde] --> B[Lista de verificación completa]
+    B --> C{¿Algún punto crítico en no?}
+    C -- Sí --> D[Corregir y re-verificar ese punto]
+    D --> B
+    C -- No --> E[Palabra de quien responde por la pieza]
+    E --> F[Publicar con autoría completa]
+    F --> G[Archivar fuente, dictamen y versión publicada]
+```
+
+## Autoría y licencia
+
+Autor: **Lucas Mateo Tabares Franco**, ingeniero agrónomo y autor
+editorial. Este método es diseño propio de su casa editorial: no copia
+código ni textos de otros humanizadores, y se publica bajo licencia
+[MIT](LICENSE) para que cualquiera lo use, lo adapte y lo comparta
+citando la autoría.
+
+Si lo aplicas a un texto tuyo y te sirve, la mejor retribución es la que
+esta casa practica: publica también tu método, con evidencia y sin
+telegramas.

@@ -1,0 +1,115 @@
+# Patrones de robot que esta casa evita
+
+Catálogo propio, construido desde la práctica editorial de la casa: cada
+patrón se describe por lo que le hace al lector, no por si «suena a IA».
+Un patrón aislado puede ser legítimo; el problema es la acumulación y el
+uso como sustituto de la explicación.
+
+## 1. El marco vacío de apertura
+
+«En el panorama actual…», «en el mundo de hoy…», «en la era digital…».
+Tres frases de calentamiento antes de decir algo. El lector de campo abre
+el texto buscando una respuesta y encuentra un telón.
+
+**Arreglo:** empieza por el hecho. «El suelo del lote alto conservó humedad
+dos semanas después de la lluvia» abre mejor que cualquier panorama.
+
+## 2. La muletilla de importancia
+
+«Es importante destacar», «cabe mencionar», «es fundamental», «sin lugar a
+dudas». Si todo es importante, nada lo es; la muletilla anuncia importancia
+en vez de demostrarla con el dato.
+
+**Arreglo:** borra la muletilla y deja el hecho. Si el hecho no sostiene
+solo la importancia, falta evidencia, no énfasis.
+
+## 3. El telegrama
+
+Frases de tres o cuatro palabras encadenadas: «Suelo seco. Raíz débil.
+Hoja amarilla. Cosecha mala.» Puede servir como recurso literario en un
+remate; como forma de explicar, obliga al lector a adivinar las conexiones
+que el autor no quiso escribir.
+
+**Arreglo:** une las ideas con su relación real: causa, consecuencia,
+contraste. La explicación completa es el producto.
+
+## 4. La pared de viñetas
+
+Diez viñetas cortas seguidas donde debería haber una explicación. La lista
+amontonada finge orden y esconde que nadie pensó cómo se relacionan los
+ítems entre sí.
+
+**Arreglo:** lista solo para inventario real —ingredientes, pasos,
+requisitos—. Lo que necesita porqué va en prosa.
+
+## 5. El ritmo de metrónomo
+
+Todas las oraciones del mismo largo, todas con la misma estructura,
+todas empezando con conector. La prosa humana alterna: una frase corta
+remata y la siguiente se extiende para desarrollar lo que la corta
+anunció.
+
+**Arreglo:** lee en voz alta. Donde te quedes sin aire o te duermas,
+reescribe el ritmo, no solo las palabras.
+
+## 6. La cadena de conectores de plantilla
+
+«Además… asimismo… por otro lado… en este sentido… de esta manera…» en
+párrafos seguidos. El conector promete una relación lógica que el texto
+no cumple: ni suma, ni contrasta, ni concluye; solo sigue.
+
+**Arreglo:** nombra la relación verdadera o elimina el conector. Muchas
+frases se sostienen solas cuando el orden es el correcto.
+
+## 7. El adjetivo de catálogo
+
+«Revolucionario», «de vanguardia», «solución integral», «enfoque
+holístico», «potenciar al máximo», «llevar al siguiente nivel». Adjetivos
+que venden sin medir: ningún productor puede verificar «holístico» en su
+lote.
+
+**Arreglo:** cambia el adjetivo por la cifra o la observación. «Subió el
+llenado de grano» se comprueba; «revolucionó el cultivo» no.
+
+## 8. La simetría falsa «no solo… sino también»
+
+La construcción aparece una vez y suena bien; aparece en cada sección y
+delata plantilla. Además suele emparejar dos cosas que no pesan lo mismo.
+
+**Arreglo:** di la segunda cosa, que suele ser la importante, y deja que
+la primera aparezca si de verdad aporta.
+
+## 9. La conclusión que no concluye
+
+«En conclusión» seguido del resumen del resumen, sin decisión, sin
+condición y sin siguiente paso. El lector termina donde empezó, solo que
+más cansado.
+
+**Arreglo:** cierra con lo que se decide, bajo qué condición y qué se
+vigila después. Si no hay decisión, di qué falta para decidir.
+
+## 10. El exceso de formato
+
+Negrita en cada línea, un encabezado cada tres frases, emojis haciendo de
+puntuación. Cuando todo grita, el ojo no encuentra nada.
+
+**Arreglo:** negrita solo para lo que se busca al escanear; encabezado
+solo para sección real; el énfasis de verdad lo da el orden y el ejemplo.
+
+## 11. La dosis fantasma
+
+«Aplicar según necesidad», «la dosis recomendada», «una cantidad
+adecuada». En un texto agronómico esto no es prudencia: es ausencia de
+información disfrazada de prudencia.
+
+**Arreglo:** cantidad, unidad, dilución, área, momento y frecuencia; si
+depende de una condición, el rango y el criterio para escoger.
+
+## 12. La cita decorativa
+
+Autores y años mencionados sin haber abierto la fuente, o referencias que
+no respaldan la frase que las precede. Es el patrón más grave de todos,
+porque convierte el estilo en fraude.
+
+**Arreglo:** solo se cita lo abierto y leído, con el título contrastado;
+lo demás va marcado [por verificar] o no va.
