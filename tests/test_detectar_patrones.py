@@ -160,5 +160,24 @@ class TestDetector(unittest.TestCase):
         self.assertIn("Puntaje", proceso.stdout)
 
 
+    def test_ritmo_plano_por_parrafo(self):
+        plano = (
+            "El suelo retiene el agua de la lluvia en el lote alto. "
+            "La raíz aprovecha la humedad durante las semanas secas. "
+            "El grano llena mejor cuando el árbol no sufre sed. "
+            "La cosecha mejora si el manejo sostiene esa humedad.\n\n"
+            "Y eso, contado en jornales y en kilos por hectárea, es lo que "
+            "convence al productor que duda, porque su propio lote ya le "
+            "mostró la diferencia entre barrer la hojarasca y dejarla "
+            "cubriendo el suelo durante todo el verano seco del año.\n"
+        )
+        tipos = {h.tipo for h in analizar(plano).hallazgos}
+        self.assertIn("ritmo_plano_parrafo", tipos)
+
+    def test_parrafo_variado_no_es_plano(self):
+        tipos = {h.tipo for h in analizar(TEXTO_NATURAL).hallazgos}
+        self.assertNotIn("ritmo_plano_parrafo", tipos)
+
+
 if __name__ == "__main__":
     unittest.main()
