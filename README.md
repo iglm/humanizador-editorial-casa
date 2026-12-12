@@ -51,8 +51,12 @@ adjetivos.
   contenido en plantilla y en voz de la casa, con el porqué de cada cambio.
 - **[scripts/detectar_patrones.py](scripts/detectar_patrones.py)** — un
   detector en Python de solo biblioteca estándar que señala frases
-  telegráficas, muletillas, listas amontonadas, ritmo uniforme y excesos
-  de formato, con línea y arreglo sugerido. No envía el texto a ningún
+  telegráficas, muletillas, listas amontonadas, ritmo uniforme global y
+  por párrafo, rayas encadenadas como conector (sin tocar el guion de
+  rango de «18–24 °C») y excesos de formato, con línea y arreglo
+  sugerido. Con `--original` compara la reescritura contra el borrador
+  y señala cifras perdidas, cifras nuevas sin respaldo y marcas
+  [por verificar] borradas al humanizar. No envía el texto a ningún
   servicio y corre sin conexión.
 - **[tests/](tests/)** — las pruebas del detector, ejecutables con
   `python -m unittest discover -s tests -v` sin instalar nada.
@@ -78,6 +82,7 @@ El detector se usa así, sobre un archivo o desde la entrada estándar:
 python scripts/detectar_patrones.py borrador.md
 cat borrador.md | python scripts/detectar_patrones.py - --json
 python scripts/detectar_patrones.py borrador.md --umbral 40   # código 1 si supera el umbral, útil en CI
+python scripts/detectar_patrones.py reescrito.md --original borrador.md  # preservar cifras y evidencia
 ```
 
 Su puntaje no dice si un texto «es de IA»: dice dónde suena a plantilla,

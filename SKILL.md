@@ -158,6 +158,30 @@ vuelve «la literatura demuestra» ni un resultado preliminar se vuelve
 certeza por sonar mejor. Si la reescritura cambia lo que el texto afirma,
 ya no es edición de estilo y debe decirse.
 
+## Falsos positivos del español: cuándo no actuar
+
+Las reglas pensadas para el inglés castigan en español cosas correctas,
+y aplicarlas a ciegas degrada el texto. En esta casa no se «corrigen»:
+
+- **El sujeto omitido.** «Aplicamos 80 g por planta y revisamos a los
+  quince días» es español natural; reponer «nosotros» en cada frase
+  suena a traducción, no a persona.
+- **Las comillas angulares «».** Son la comilla principal del español
+  editorial; cambiarlas por comillas inglesas no humaniza nada.
+- **El guion de rango en cifras.** «18–24 °C», «pH de 5,5–6,5»,
+  «80–120 g por planta», «pp. 12–18» y «2020–2024» son notación
+  técnica correcta. Lo que se revisa es la raya (—) encadenada como
+  conector en cada frase, no el rango que une dos cifras.
+- **La coma decimal y el punto de miles.** «5,5» y «1.519 páginas»
+  siguen la norma del español; no se anglican al reescribir.
+- **La raya de diálogo** al inicio de línea y el inciso ocasional con
+  raya son recursos legítimos; el patrón es la cadena, no el uso.
+
+Para comprobar que la reescritura preservó el fondo, el detector
+compara contra el original con `--original`: señala las cifras que se
+perdieron (una dosis, un rango, un año citado), las cifras nuevas que
+nadie respaldó y las marcas [por verificar] borradas al humanizar.
+
 ## Flujo de trabajo
 
 1. **Entender el encargo:** quién lee, para decidir qué, en qué formato.

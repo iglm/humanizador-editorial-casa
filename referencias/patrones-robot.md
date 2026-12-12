@@ -126,3 +126,27 @@ que de verdad ejecutan la acción.
 **Arreglo:** nombra quién decide o describe la relación estructural:
 «con estos datos ordené el argumento así», «de la evidencia se sigue
 que…», «quien decide con este análisis es el productor».
+
+## 14. La raya en cadena y el rango destruido
+
+Dos errores opuestos con el mismo signo. La raya (—) encadenada en cada
+frase —inciso tras inciso— evita decidir si la relación es causa,
+contraste o ejemplo. Y al revés: aplicar una prohibición genérica de
+guiones destruye la notación correcta de «18–24 °C», «80–120 g por
+planta» o «pp. 12–18», que no son conectores sino rangos.
+
+**Arreglo:** la cadena de rayas se sustituye por la relación real o por
+comas y paréntesis; el guion de rango entre cifras no se toca jamás.
+
+## 15. La evidencia que sube de rango al reescribir
+
+El borrador decía «en mi lote funcionó [por verificar]» y la versión
+«humanizada» dice «está demostrado que funciona». Nadie añadió una
+fuente: solo se pulió la prosa y la afirmación subió de rango. Es el
+patrón más peligroso de una reescritura, porque el texto final suena
+mejor y vale menos.
+
+**Arreglo:** la reescritura preserva propósito, lector y fuerza de la
+evidencia; las cifras del original se quedan o se justifican una a
+una, y la marca [por verificar] solo se retira con la fuente en la
+mano. La comparación `--original` del detector señala lo perdido.

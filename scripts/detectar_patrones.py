@@ -15,6 +15,7 @@ Uso:
     cat borrador.md | python scripts/detectar_patrones.py -
     python scripts/detectar_patrones.py borrador.md --json
     python scripts/detectar_patrones.py borrador.md --umbral 40
+    python scripts/detectar_patrones.py reescrito.md --original borrador.md
 """
 
 from __future__ import annotations
@@ -24,6 +25,7 @@ import json
 import re
 import statistics
 import sys
+from collections import Counter
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
@@ -348,6 +350,102 @@ def _detectar_excesos_de_formato(lineas: list[str], palabras: int) -> list[Halla
     return hallazgos
 
 
+def _detectar_rayas_conectoras(lineas: list[str]) -> list[Hallazgo]:
+    """La raya usada como conector en cadena, no la notación técnica.
+
+    En español la raya (—) es legítima para incisos y diálogo, y el guion
+    corto de rango (18–24 °C, pp. 12–18, 2020–2024) es notación correcta
+    que jamás se toca. Lo que delata plantilla es encadenar incisos con
+    raya en cada frase para no decidir la relación entre las ideas.
+    La raya de diálogo al inicio de línea no cuenta.
+    """
+    total = 0
+    primera = 1
+    for numero, linea in enumerate(lineas, start=1):
+        if linea.lstrip().startswith(">"):
+            continue
+        contenido = linea.lstrip()
+        if contenido.startswith("—"):
+            contenido = contenido[1:]
+        cuenta = contenido.count("—")
+        if cuenta and total == 0:
+            primera = numero
+        total += cuenta
+    if total >= 4:
+        return [
+            Hallazgo(
+                tipo="raya_conectora",
+                linea=primera,
+                fragmento=f"{total} rayas (—) como conector en el texto",
+                sugerencia=(
+                    "Sustituye la cadena de incisos por la relación real "
+                    "(causa, contraste, ejemplo) o por comas y paréntesis. "
+                    "No toques el guion de rango en cifras como 18–24 °C "
+                    "ni pp. 12–18: eso es notación, no conector."
+                ),
+                peso=6,
+            )
+        ]
+    return []
+
+
+_RE_CIFRA = re.compile(r"\d+(?:[.,]\d+)?")
+
+
+def _cifras(texto: str) -> Counter:
+    """Cifras normalizadas: 5,5 y 5.5 son la misma cifra."""
+    return Counter(c.replace(",", ".") for c in _RE_CIFRA.findall(texto))
+
+
+def comparar_textos(original: str, reescrito: str) -> dict:
+    """Comprueba que humanizar no pierda dosis ni suba la evidencia.
+
+    Reescribir puede cambiar cada palabra, pero no puede hacer
+    desaparecer una cifra (una dosis, un rango, un año citado) ni borrar
+    una marca [por verificar] para que el texto parezca más seguro de lo
+    que la evidencia permite. Las cifras nuevas también se señalan,
+    porque una cifra que aparece al reescribir es un invento hasta que
+    se demuestre lo contrario.
+    """
+    cifras_original = _cifras(original)
+    cifras_reescrito = _cifras(reescrito)
+    perdidas = sorted((cifras_original - cifras_reescrito).elements())
+    nuevas = sorted((cifras_reescrito - cifras_original).elements())
+    pv_original = original.lower().count("[por verificar")
+    pv_reescrito = reescrito.lower().count("[por verificar")
+    alertas: list[str] = []
+    if perdidas:
+        alertas.append(
+            "Cifras del original que ya no están en la reescritura: "
+            + ", ".join(perdidas)
+            + ". Si eran dosis, rangos o años citados, la reescritura "
+            "perdió información: restáuralas o justifica cada una."
+        )
+    if nuevas:
+        alertas.append(
+            "Cifras nuevas que no estaban en el original: "
+            + ", ".join(nuevas)
+            + ". Toda cifra nueva necesita fuente abierta o marca "
+            "[por verificar]; si no, es invento."
+        )
+    if pv_reescrito < pv_original:
+        alertas.append(
+            f"Marcas [por verificar]: {pv_original} en el original y "
+            f"{pv_reescrito} en la reescritura. Humanizar no convierte "
+            "lo pendiente en probado: la marca solo se retira con la "
+            "fuente o la medición en la mano."
+        )
+    return {
+        "cifras_perdidas": perdidas,
+        "cifras_nuevas": nuevas,
+        "por_verificar_original": pv_original,
+        "por_verificar_reescrito": pv_reescrito,
+        "alertas": alertas,
+    }
+
+
+
+
 def analizar(texto: str) -> Informe:
     """Analiza un texto y devuelve puntaje, veredicto y hallazgos."""
     lineas = texto.splitlines()
@@ -360,6 +458,7 @@ def analizar(texto: str) -> Informe:
     hallazgos += _detectar_listas_amontonadas(lineas)
     hallazgos += _detectar_uniformidad(oraciones)
     hallazgos += _detectar_ritmo_plano_por_parrafo(oraciones)
+    hallazgos += _detectar_rayas_conectoras(lineas)
     hallazgos += _detectar_excesos_de_formato(lineas, palabras)
     hallazgos.sort(key=lambda h: (h.linea, h.tipo))
 
@@ -408,6 +507,15 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("archivo", help="Ruta del texto, o - para leer de stdin")
     parser.add_argument("--json", action="store_true", help="Salida en JSON")
     parser.add_argument(
+        "--original",
+        default=None,
+        help=(
+            "Ruta del texto original: compara cifras y marcas "
+            "[por verificar] contra la reescritura y sale con código 1 "
+            "si se perdió una cifra o una marca"
+        ),
+    )
+    parser.add_argument(
         "--umbral",
         type=int,
         default=None,
@@ -421,12 +529,35 @@ def main(argv: list[str] | None = None) -> int:
         texto = Path(args.archivo).read_text(encoding="utf-8")
 
     informe = analizar(texto)
+    comparacion = None
+    if args.original:
+        original = Path(args.original).read_text(encoding="utf-8")
+        comparacion = comparar_textos(original, texto)
     if args.json:
-        print(json.dumps(informe.a_diccionario(), ensure_ascii=False, indent=2))
+        datos = informe.a_diccionario()
+        if comparacion is not None:
+            datos["comparacion"] = comparacion
+        print(json.dumps(datos, ensure_ascii=False, indent=2))
     else:
         print(_informe_legible(informe))
+        if comparacion is not None:
+            if comparacion["alertas"]:
+                print("\nComparación con el original (preservar, no adornar):")
+                for alerta in comparacion["alertas"]:
+                    print(f"- {alerta}")
+            else:
+                print(
+                    "\nComparación con el original: cifras y marcas "
+                    "[por verificar] preservadas."
+                )
 
     if args.umbral is not None and informe.puntaje > args.umbral:
+        return 1
+    if comparacion is not None and (
+        comparacion["cifras_perdidas"]
+        or comparacion["por_verificar_reescrito"]
+        < comparacion["por_verificar_original"]
+    ):
         return 1
     return 0
 

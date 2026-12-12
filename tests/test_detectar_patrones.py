@@ -16,7 +16,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ / "scripts"))
 
-from detectar_patrones import analizar  # noqa: E402
+from detectar_patrones import analizar, comparar_textos  # noqa: E402
 
 TEXTO_NATURAL = """\
 El cafetal de la parte alta respondió mejor de lo que esperábamos después
@@ -177,6 +177,63 @@ class TestDetector(unittest.TestCase):
     def test_parrafo_variado_no_es_plano(self):
         tipos = {h.tipo for h in analizar(TEXTO_NATURAL).hallazgos}
         self.assertNotIn("ritmo_plano_parrafo", tipos)
+
+    def test_rangos_numericos_no_son_raya_conectora(self):
+        texto = (
+            "Con temperaturas de 18–24 °C y un pH de 5,5–6,5, el café "
+            "aprovecha mejor el nitrógeno disponible en el suelo del lote. "
+            "Se recomienda aplicar entre 80–120 g por planta, según el "
+            "análisis de suelo de cada parcela (pp. 12–18 de la guía, "
+            "datos de 2020–2024).\n"
+        )
+        tipos = {h.tipo for h in analizar(texto).hallazgos}
+        self.assertNotIn("raya_conectora", tipos)
+
+    def test_cadena_de_rayas_detectada(self):
+        texto = (
+            "El suelo —que estaba seco— perdió humedad —como era de "
+            "esperar— y la raíz —ya débil— dejó de crecer —sin aviso— "
+            "durante semanas enteras del verano en el lote alto.\n"
+        )
+        tipos = {h.tipo for h in analizar(texto).hallazgos}
+        self.assertIn("raya_conectora", tipos)
+
+    def test_dialogo_con_raya_no_castigado(self):
+        texto = (
+            "—El suelo guardó humedad dos semanas —dijo el productor "
+            "mirando el lote alto con calma.\n"
+            "—Entonces el llenado de grano tiene explicación —respondió "
+            "el técnico mientras revisaba las hojas del tercio medio.\n"
+        )
+        tipos = {h.tipo for h in analizar(texto).hallazgos}
+        self.assertNotIn("raya_conectora", tipos)
+
+    def test_comparar_detecta_dosis_perdida_y_marca_borrada(self):
+        comparacion = comparar_textos(
+            "Aplicar 80–120 g por planta con pH de 5,5 [por verificar].",
+            "Aplicar una dosis adecuada por planta con pH de 5.5.",
+        )
+        self.assertEqual(comparacion["cifras_perdidas"], ["120", "80"])
+        self.assertEqual(comparacion["por_verificar_original"], 1)
+        self.assertEqual(comparacion["por_verificar_reescrito"], 0)
+        self.assertTrue(comparacion["alertas"])
+
+    def test_comparar_preservando_cifras_sin_alertas(self):
+        comparacion = comparar_textos(
+            "Aplicar 80–120 g por planta [por verificar en cada lote].",
+            "En cada planta se aplican entre 80 y 120 g, según el análisis "
+            "del lote [por verificar en cada lote].",
+        )
+        self.assertEqual(comparacion["alertas"], [])
+
+    def test_comparar_cifra_nueva_es_alerta(self):
+        comparacion = comparar_textos(
+            "El rendimiento mejoró con la cobertura del suelo.",
+            "El rendimiento subió 37 % con la cobertura del suelo.",
+        )
+        self.assertEqual(comparacion["cifras_nuevas"], ["37"])
+        self.assertTrue(comparacion["alertas"])
+
 
 
 if __name__ == "__main__":

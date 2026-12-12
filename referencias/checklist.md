@@ -44,6 +44,12 @@ hasta corregirlo y volver a verificar ese punto.
       detector (`scripts/detectar_patrones.py`) no marca hallazgos sin
       resolver o cada hallazgo restante tiene justificación escrita.
 - [ ] Negritas y encabezados ayudan a escanear; no gritan.
+- [ ] No se «corrigieron» falsos positivos del español: sujeto
+      omitido natural, comillas «», coma decimal y guion de rango en
+      cifras (18–24 °C, pp. 12–18) quedan como están; solo se revisó
+      la raya encadenada como conector.
+- [ ] La comparación `--original` del detector no dejó alertas sin
+      resolver: ninguna cifra perdida ni nueva sin respaldo.
 
 ## Autoría y publicación
 
