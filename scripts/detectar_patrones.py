@@ -270,6 +270,44 @@ def _detectar_uniformidad(oraciones: list[tuple[int, str]]) -> list[Hallazgo]:
     return []
 
 
+def _detectar_ritmo_plano_por_parrafo(
+    oraciones: list[tuple[int, str]],
+) -> list[Hallazgo]:
+    """Párrafos de 3+ oraciones con longitudes casi idénticas.
+
+    Adaptación de la idea del PR #370 de blader/humanizer (medir el ritmo
+    por párrafo, no solo en el texto completo): un párrafo plano se pierde
+    en el promedio global si el resto del texto varía. Se agrupa por la
+    línea de inicio que ya trae cada oración.
+    """
+    por_parrafo: dict[int, list[int]] = {}
+    for numero, oracion in oraciones:
+        por_parrafo.setdefault(numero, []).append(len(_palabras(oracion)))
+    hallazgos: list[Hallazgo] = []
+    for numero, longitudes in sorted(por_parrafo.items()):
+        if len(longitudes) < 3:
+            continue
+        dispersion = statistics.pstdev(longitudes)
+        if dispersion < 4:
+            media = statistics.mean(longitudes)
+            hallazgos.append(
+                Hallazgo(
+                    tipo="ritmo_plano_parrafo",
+                    linea=numero,
+                    fragmento=(
+                        f"{len(longitudes)} oraciones, media {media:.1f} "
+                        f"palabras, dispersión {dispersion:.1f}"
+                    ),
+                    sugerencia=(
+                        "Rompe el metrónomo de este párrafo: una frase breve "
+                        "de remate y otra que desarrolle con sus causas."
+                    ),
+                    peso=6,
+                )
+            )
+    return hallazgos
+
+
 def _detectar_excesos_de_formato(lineas: list[str], palabras: int) -> list[Hallazgo]:
     hallazgos: list[Hallazgo] = []
     texto = "\n".join(lineas)
@@ -321,6 +359,7 @@ def analizar(texto: str) -> Informe:
     hallazgos += _detectar_telegraficas(oraciones)
     hallazgos += _detectar_listas_amontonadas(lineas)
     hallazgos += _detectar_uniformidad(oraciones)
+    hallazgos += _detectar_ritmo_plano_por_parrafo(oraciones)
     hallazgos += _detectar_excesos_de_formato(lineas, palabras)
     hallazgos.sort(key=lambda h: (h.linea, h.tipo))
 
