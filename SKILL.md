@@ -182,6 +182,18 @@ compara contra el original con `--original`: señala las cifras que se
 perdieron (una dosis, un rango, un año citado), las cifras nuevas que
 nadie respaldó y las marcas [por verificar] borradas al humanizar.
 
+## Plantillas fijas y reglas de hierro
+
+La ficha de campo, el dictamen de verificación y la corrección de un error
+publicado usan las plantillas fijas de
+[referencias/plantillas-fijas.md](referencias/plantillas-fijas.md): estructura
+obligatoria con huecos que se llenan con datos verificados o con la marca
+[por verificar], nunca con relleno. Las gobiernan las reglas de hierro: sin
+prueba no hay completado ni éxito sin ejecución comprobada; si no se sabe,
+se consulta antes de inventar; el error se admite primero; lo corregido no
+se repite porque se vuelve regla o prueba el mismo día; y jamás secretos en
+archivos.
+
 ## Flujo de trabajo
 
 1. **Entender el encargo:** quién lee, para decidir qué, en qué formato.

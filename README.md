@@ -45,6 +45,12 @@ adjetivos.
   campo, citas APA 7 y flujo de trabajo.
 - **[referencias/patrones-robot.md](referencias/patrones-robot.md)** — el
   catálogo de patrones que esta casa evita, cada uno con su arreglo.
+- **[referencias/plantillas-fijas.md](referencias/plantillas-fijas.md)** —
+  las plantillas fijas de la casa (ficha de campo, dictamen de
+  verificación y corrección de un error) bajo las reglas de hierro: sin
+  prueba no hay completado, si no se sabe se consulta antes de inventar,
+  el error se admite primero, lo corregido no se repite y jamás secretos
+  en archivos.
 - **[referencias/checklist.md](referencias/checklist.md)** — la lista de
   verificación previa a publicar, con los puntos que detienen la salida.
 - **[ejemplos/antes-despues.md](ejemplos/antes-despues.md)** — el mismo
@@ -53,7 +59,7 @@ adjetivos.
   detector en Python de solo biblioteca estándar que señala frases
   telegráficas, muletillas, listas amontonadas, ritmo uniforme global y
   por párrafo, rayas encadenadas como conector (sin tocar el guion de
-  rango de «18–24 °C») y excesos de formato, con línea y arreglo
+  rango de «18–24 °C» ni las rayas de diálogo con su acotación) y excesos de formato, con línea y arreglo
   sugerido. Con `--original` compara la reescritura contra el borrador
   y señala cifras perdidas, cifras nuevas sin respaldo y marcas
   [por verificar] borradas al humanizar. No envía el texto a ningún

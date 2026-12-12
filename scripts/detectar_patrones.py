@@ -366,7 +366,10 @@ def _detectar_rayas_conectoras(lineas: list[str]) -> list[Hallazgo]:
             continue
         contenido = linea.lstrip()
         if contenido.startswith("—"):
-            contenido = contenido[1:]
+            # Línea de diálogo: la raya inicial y las de la acotación
+            # («—No voy —dijo— mañana») son puntuación legítima del
+            # español, no conector de plantilla. No se cuenta ninguna.
+            continue
         cuenta = contenido.count("—")
         if cuenta and total == 0:
             primera = numero

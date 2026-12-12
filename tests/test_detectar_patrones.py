@@ -208,6 +208,20 @@ class TestDetector(unittest.TestCase):
         tipos = {h.tipo for h in analizar(texto).hallazgos}
         self.assertNotIn("raya_conectora", tipos)
 
+    def test_dialogo_largo_con_acotaciones_no_castigado(self):
+        texto = (
+            "—El suelo guardó humedad dos semanas —dijo el productor "
+            "mirando el lote alto con calma—. Mañana revisamos el llenado.\n"
+            "—Entonces el grano tiene explicación —respondió el técnico "
+            "mientras revisaba las hojas—. Lo anoto en la ficha del lote.\n"
+            "—Apliqué 80–120 g por planta —contó el productor—, con "
+            "temperaturas de 18–24 °C durante toda la semana de aplicación.\n"
+            "—Perfecto —cerró el técnico—, así el rango técnico y el "
+            "diálogo quedan intactos en la ficha de campo del cafetal.\n"
+        )
+        tipos = {h.tipo for h in analizar(texto).hallazgos}
+        self.assertNotIn("raya_conectora", tipos)
+
     def test_comparar_detecta_dosis_perdida_y_marca_borrada(self):
         comparacion = comparar_textos(
             "Aplicar 80–120 g por planta con pH de 5,5 [por verificar].",
