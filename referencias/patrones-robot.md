@@ -113,3 +113,16 @@ porque convierte el estilo en fraude.
 
 **Arreglo:** solo se cita lo abierto y leído, con el título contrastado;
 lo demás va marcado [por verificar] o no va.
+
+## 13. Los conceptos que actúan por el autor
+
+«Los datos organizan el argumento», «la evidencia distingue los
+resultados», «el análisis guía la decisión»: conceptos abstractos hacen
+el trabajo de quien escribe y el autor desaparece de su propio texto,
+igual que con la voz pasiva. Ojo con el falso positivo: «el programador
+riega el lote» o «la bomba impulsa el agua» son componentes concretos
+que de verdad ejecutan la acción.
+
+**Arreglo:** nombra quién decide o describe la relación estructural:
+«con estos datos ordené el argumento así», «de la evidencia se sigue
+que…», «quien decide con este análisis es el productor».
