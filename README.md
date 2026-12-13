@@ -131,3 +131,16 @@ citando la autoría.
 Si lo aplicas a un texto tuyo y te sirve, la mejor retribución es la que
 esta casa practica: publica también tu método, con evidencia y sin
 telegramas.
+
+
+## Estado, uso y privacidad (revisión 2026-12-13)
+
+**Qué hace:** Humanizador editorial y agronómico en español: método propio de la casa editorial de Lucas Mateo Tabares Franco. Natural, con evidencia etiquetada, dosis exactas y cero invento.
+
+**Estado:** activo y en mantenimiento por la casa; revisión de documentación del 2026-12-13.
+
+**Uso:** seguir *Cómo se usa*; señala patrones de estilo, no dicta un veredicto definitivo de autoría.
+
+**Privacidad:** sin claves, tokens, credenciales ni datos personales u operativos privados en este README; los secretos viven fuera del repositorio, en el almacén seguro.
+
+**Autor:** Lucas Mateo Tabares Franco.
