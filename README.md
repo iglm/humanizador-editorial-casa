@@ -142,3 +142,7 @@ telegramas.
 ---
 
 *Cierre (revisión 2026-12-13): activo y en mantenimiento por la casa. Uso: seguir Cómo se usa; señala patrones de estilo, no dicta un veredicto definitivo de autoría. Sin claves, tokens ni datos privados en este README; los secretos viven fuera del repositorio, en el almacén seguro. Autor: Lucas Mateo Tabares Franco.*
+
+## Crédito de origen
+
+Gracias a **blader** y a los contribuidores de [Humanizer](https://github.com/blader/humanizer), del que se cosecharon ideas compatibles integradas con código y textos propios. Revisa la licencia del proyecto origen en su repositorio; este companion se publica bajo MIT sin copiar su código.
