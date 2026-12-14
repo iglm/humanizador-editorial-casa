@@ -150,3 +150,25 @@ mejor y vale menos.
 evidencia; las cifras del original se quedan o se justifican una a
 una, y la marca [por verificar] solo se retira con la fuente en la
 mano. La comparación `--original` del detector señala lo perdido.
+
+## 9. La meta de palabras que aplasta la voz
+
+Recortar hasta un número redondo —«déjalo en 200 palabras»— aunque el
+tema necesite la explicación completa, o inflar hasta llenar la cuota.
+Upstream Humanizer 5.0.0 (2026-12-13) lo corrigió en su formato por
+defecto: editar por voz y sentido, sin perseguir conteo. En esta casa ya
+era regla: la extensión sigue al tema.
+
+**Arreglo:** pregunta qué debe entender el lector y qué decisión debe
+poder tomar; corta relleno, nunca la conexión que hace verificable la
+afirmación. Si sobra una frase, sobra por vacía, no por el contador.
+
+## 10. El fragmento dramático manufacturado
+
+Frases cortadas a propósito para fingir tensión: «Y entonces. Todo
+cambió. Para siempre.» Humanizer 5.0.0 también lo retiró de su demo en
+favor de lenguaje llano. En texto agronómico el drama falso además
+esconde la dosis, el momento y la precaución.
+
+**Arreglo:** di el hecho completo en lenguaje llano, con su cifra y su
+condición. La fuerza viene de la evidencia, no del corte.
