@@ -24,6 +24,13 @@ el telegrama esconde y dejar cada afirmación respaldada o marcada
 **[por verificar]**, para que el lector decida con información y no con
 adjetivos.
 
+> Actualización 2026-12-13 (M-126): fork `iglm/humanizer` sincronizado a
+> Humanizer 5.0.0. De upstream se integró solo lo compatible con esta
+> casa —editar por voz y sentido sin meta de palabras y lenguaje llano
+> sin fragmentos dramáticos manufacturados, ver patrones 9 y 10— y se
+> descartó su formato de reescritura por defecto orientado a burlar
+> detectores, porque aquí humanizar es explicar mejor, no disfrazar.
+
 ## Las reglas de la casa
 
 | Regla | Qué significa en la práctica |
